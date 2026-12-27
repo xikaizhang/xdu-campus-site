@@ -86,6 +86,21 @@ body{background:var(--color-paper)}header{border:0;min-height:84px}header,.hero{
 @media(max-width:780px){.film{min-height:360px;background:linear-gradient(0deg,var(--slate) 4%,var(--slate) 27%,var(--clear) 80%),url("screen.webp") center top/auto 80% no-repeat,var(--slate);align-items:end;padding-bottom:32px;justify-items:center}.film .watch{flex-direction:row;align-items:center;gap:var(--space-sm);max-width:none;font-size:20px}}
 .choices summary span{flex:1}.choices summary svg{color:var(--color-accent);flex:none}.choices details p{margin-left:48px}.choices summary{gap:var(--space-md)}.preview{min-width:0}.preview img{cursor:zoom-in}.preview a{display:block}.preview figcaption{justify-content:flex-start;gap:var(--space-xs)}
 @media(max-width:780px){.choices summary{gap:var(--space-sm)}.choices summary svg{width:26px}.choices details p{margin-left:0}}
+.hero figure:before{translate:var(--dx,0px) var(--dy,0px)}.hero figure:after{translate:calc(-1 * var(--dx,0px)) calc(-1 * var(--dy,0px))}.hero figure:before,.hero figure:after{transition:translate .25s ease-out}
+.hero .monitor{display:block;width:100%;position:relative;transform:rotateX(var(--pitch,6deg)) rotateY(var(--yaw,-4deg));transition:transform .32s ease-out;border-radius:20px;overflow:clip;box-shadow:0 32px 72px -18px var(--sh),0 0 0 1px var(--sh);cursor:zoom-in}
+.hero .monitor #desk{transform:none;box-shadow:none;border-radius:0}.monitor canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%;pointer-events:none}.monitor:active{opacity:1}.enter{display:inline-flex;align-items:center;gap:var(--space-xs);font-weight:600;font-size:15px;color:var(--color-accent);min-height:44px}.enter:hover{text-decoration:underline}.hero figcaption{padding-top:var(--space-lg)}
+#explore{width:min(960px,96%);color:var(--color-ink);background:var(--color-paper);max-height:95dvh}#explore::backdrop{background:var(--veil)}#explore button{border:1px solid var(--color-rule);padding:var(--space-xs) var(--space-md);min-height:44px}#explore button[aria-pressed=true]{background:var(--color-accent);color:var(--white)}#explore nav{gap:var(--space-xs);flex-wrap:wrap}#explore img{margin:var(--space-md) auto 0;max-height:62dvh;object-fit:contain;width:auto}#explore p{font-size:16px;margin:var(--space-md) auto 0;text-align:center}#explore button:focus-visible{outline-color:var(--color-focus)}
+.journey{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:6%;align-items:start;margin-top:var(--space-xl)}
+.track{grid-area:1/2;position:sticky;top:clamp(36px,16vh,180px);align-self:start}.frames{position:relative;aspect-ratio:1.47;max-height:58vh;background:var(--wash);border:1px solid var(--color-rule);border-radius:18px;overflow:clip;margin:auto;width:100%}
+.js .frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(20px) scale(.98);transition:opacity .38s ease,transform .52s var(--ease)}.frames img:nth-child(-n+2){object-fit:cover;object-position:center 24%}.js .frames .shown{opacity:1;transform:none}
+.chapters{grid-area:1/1}.chapters article{min-height:38vh;padding-block:var(--space-xl);border-top:1px solid var(--color-rule)}.chapters article:last-child{min-height:52vh}.chapters h3{font-size:clamp(23px,2.3vw,32px);line-height:1.4}.chapters h3 button{text-align:left;min-height:44px;letter-spacing:inherit}.chapters h3 button[aria-pressed=true]{color:var(--color-accent);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}.chapters p{margin:var(--space-md) 0 0;max-width:22em}.chapters article:not(.on) h3{color:var(--color-muted)}.track figcaption{padding-top:var(--space-sm)}
+@media(max-width:780px){.journey{display:block;margin-top:var(--space-lg)}.track{top:0;z-index:2;background:var(--color-paper);padding:var(--space-sm) 0 var(--space-md)}.frames{max-height:36svh}.chapters article,.chapters article:last-child{padding-block:28px;min-height:36svh}.chapters article:last-child{min-height:42svh}.hero figcaption{display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;padding-top:var(--space-md)}.controls{grid-area:1/2/3/3}.enter{font-size:14px}#explore nav button{font-size:14px;padding-inline:var(--space-sm)}#explore img{max-height:54dvh}#explore nav{gap:var(--space-xs)}nav a[href="#story"]{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .monitor,.hero figure:before,.hero figure:after,.js .frames img{transition:none}.hero .monitor{transform:none}}
+
+@media(max-width:360px){header nav a[href="#tour"]{display:none}}header nav a,.brand{white-space:nowrap}.enter,.monitor{background:var(--clear)}
+
+
+@media(max-width:500px){#explore nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#explore img{max-height:44dvh}}
 </style><!-- Phosphor Icons 2.1.1 from https://phosphoricons.com/
 MIT License
 
@@ -116,10 +131,24 @@ SOFTWARE.
   <path d="M22 10v9M42 10v9" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
   <path d="M20 35h8M20 44h16M32 35h12" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
 </svg>
-西电校园</a><nav aria-label="主要导航"><a href="#tour">功能介绍</a><a href="#install">安装指南</a><a class="repo" href="https://github.com/xikaizhang/xdu-campus-site">GitHub<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></nav></header>
+西电校园</a><nav aria-label="主要导航"><a href="#story">使用场景</a><a href="#tour">功能介绍</a><a href="#install">安装指南</a><a class="repo" href="https://github.com/xikaizhang/xdu-campus-site">GitHub<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a></nav></header>
 <main id="home"><section class="hero"><div class="copy"><h1><span style="--n:0">把</span><span style="--n:1">学</span><span style="--n:2">习</span><span style="--n:3">计</span><span style="--n:4">划</span><br class="break"><span style="--n:5">排</span><span style="--n:6">进</span><span style="--n:7">课</span><span style="--n:8">表</span><span style="--n:9">。</span></h1><p>让 DSH 读懂西电课表，帮你把作业和复习安排在没课的时间。</p><div class="actions"><a class="get" href="dsh-xdu-campus-b87.tgz" download><svg aria-hidden="true" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48V208H40V48A16,16,0,0,1,56,32H200A16,16,0,0,1,216,48Z" opacity="0.2"/><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>下载插件</a><a class="watch" href="demo.mp4"><svg aria-hidden="true" width="26" height="26" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,32a96,96,0,1,0,96,96A96,96,0,0,0,128,32ZM108,168V88l64,40Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm48.24-94.78-64-40A8,8,0,0,0,100,88v80a8,8,0,0,0,12.24,6.78l64-40a8,8,0,0,0,0-13.56ZM116,153.57V102.43L156.91,128Z"/></svg>看两分钟演示</a></div></div>
-<figure><img id="desk" src="desk1.webp" alt="西电校园计划本展示今日课程和下一次考试" width="1920" height="1392" fetchpriority="high"><figcaption><span id="cap" aria-live="polite">图 01　计划本里的今日安排</span><div class="controls" hidden><button aria-label="上一张"><svg width="20" height="16" aria-hidden="true"><path d="M18 8H2m7-7L2 8l7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button><button aria-label="下一张"><svg width="20" height="16" aria-hidden="true"><path d="M2 8h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button></div></figcaption></figure></section>
-<section id="tour" class="block"><h2>从下节课，到下次复习</h2>
+<figure><button class="monitor" type="button" aria-label="打开插件实景演示" aria-haspopup="dialog"><img id="desk" src="desk1.webp" alt="西电校园计划本展示今日课程和下一次考试" width="1920" height="1392" fetchpriority="high"></button><figcaption><span id="cap" aria-live="polite">图 01　计划本里的今日安排</span><button class="enter" aria-haspopup="dialog">查看插件实景</button><div class="controls" hidden><button aria-label="上一张"><svg width="20" height="16" aria-hidden="true"><path d="M18 8H2m7-7L2 8l7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button><button aria-label="下一张"><svg width="20" height="16" aria-hidden="true"><path d="M2 8h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button></div></figcaption></figure></section>
+<section id="story" class="block"><h2>一份作业，怎么排进一周？</h2>
+<div class="journey">
+<figure class="track"><div class="frames">
+<img src="week.png" alt="周课表里的课程和自习" class="shown">
+<img src="tasks.png" alt="任务清单里的实验报告">
+<img src="review.png" alt="复习草稿与周六的可用时段">
+<img src="result.png" alt="已完成的实验报告和新增的信道容量练习"></div>
+<figcaption><span id="moment">周一，翻开课表</span><span>模拟数据</span></figcaption></figure>
+<div class="chapters">
+<article><h3><button>周一，翻开课表</button></h3><p>通信原理和其他课程已经排好。先看看哪段时间能完整留给实验报告。</p></article>
+<article><h3><button>接到作业，开始专注</button></h3><p>在任务清单找到实验报告，把它和通信原理这门课关联起来。开始学习时，计时器会记下这次专注。</p></article>
+<article><h3><button>写完报告，还有一道题</button></h3><p>「信道容量的计算还不会，周末再练。」结束专注时记下这句话，核对薄弱点和周六的自习建议。</p></article>
+<article><h3><button>周六，接着上次学</button></h3><p>确认后，周六 08:30 多了 45 分钟练习。实验报告保留完成记录，提交仍要去课程平台。</p></article>
+</div></div></section>
+<section id="tour" class="block"><h2>课表之外，还能做什么？</h2>
 <div class="tourgrid"><div class="choices">
 <details open name="features" data-src="week.png" data-alt="周视图里的上课和自习时段"><summary><svg aria-hidden="true" width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity="0.2"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg><span>这周还有哪晚能自习？</span></summary><p>试着问 DSH「把通信原理作业分两晚做」。对照课表看草稿，临时有事就只改其中一晚。</p></details>
 <details name="features" data-src="review.png" data-alt="专注结束后的学习回顾，含进度、复习点与时间建议"><summary><svg aria-hidden="true" width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,56V200H160a32,32,0,0,0-32,32V88a32,32,0,0,1,32-32Z" opacity="0.2"/><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z"/></svg><span>上次学到哪儿了？</span></summary><p>结束专注时记下「信道容量还不会，周末再练」。核对进度和薄弱点，再决定要不要加一节自习。</p></details>
@@ -168,5 +197,54 @@ document.querySelectorAll('.get').forEach(a=>{a.href=file.browser_download_url;a
 }
 }).catch(()=>{}).finally(()=>clearTimeout(timer))
 })();
+</script><dialog id="explore" aria-label="插件实景"><div><strong>西电校园</strong><button autofocus>关闭</button></div><nav aria-label="选择插件界面"></nav><img src="home.png" alt="插件实景"><p aria-live="polite"></p></dialog>
+<script>(()=>{
+document.documentElement.classList.add('js');const desk=$('.monitor'),hero=$('.hero figure'),reduce=matchMedia('(prefers-reduced-motion:reduce)'),viewer=$('#explore');
+const pages=[['home.png','今日安排','在计划本查看下一节课和近期考试。'],['week.png','周课表','把自习和课程放在一起看。'],['map.png','校园地图','展开南校区教学楼，核对楼层和教室。'],['booking.png','研讨室','查空闲时段，去校方平台提交预约。']];
+function show(i){
+ const [src,title,txt]=pages[i],image=viewer.querySelector('img');
+ image.src=src;image.alt=title+'的插件界面';viewer.querySelector('p').textContent=txt+'（模拟数据）';
+ viewer.querySelectorAll('nav button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+}
+pages.forEach((a,i)=>{const btn=document.createElement('button');btn.textContent=a[1];btn.onclick=()=>show(i);viewer.querySelector('nav').append(btn)});
+desk.onclick=$('.enter').onclick=()=>{show(current);viewer.showModal()};
+viewer.querySelector('button').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer&&!viewer.matches(':hover'))viewer.close()};
+let model,started=false,frame=0,x=0,y=0,tx=0,ty=0;
+function paint(){
+ x+=(tx-x)*.22;y+=(ty-y)*.22;
+ hero.style.setProperty('--dx',x*14+'px');hero.style.setProperty('--dy',y*12+'px');
+ desk.style.setProperty('--yaw',(-4+x*3)+'deg');desk.style.setProperty('--pitch',(6-y*3)+'deg');
+ if(model&&!reduce.matches)model.draw(current,x,y);
+ frame=Math.abs(x-tx)+Math.abs(y-ty)>.012?requestAnimationFrame(paint):0
+}
+function update(xx,yy){tx=xx;ty=yy;if(!frame)frame=requestAnimationFrame(paint)}
+function start(){
+ if(started||location.protocol==='file:'||navigator.connection?.saveData||reduce.matches)return;
+ started=true;let file=document.createElement('script');file.src='desk.js';
+ file.onload=async()=>{try{let v=await window.makeDesk();v.canvas.setAttribute('aria-hidden','true');v.canvas.onwebglcontextlost=()=>{v.canvas.remove();model=null};v.draw(current,x,y);model=v;desk.append(v.canvas);v.canvas.hidden=reduce.matches}catch{model=null}};
+ document.head.append(file)
+}
+hero.addEventListener('pointermove',e=>{if(reduce.matches||e.pointerType==='touch')return;start();let r=hero.getBoundingClientRect();update(2*(e.clientX-r.left)/r.width-1,2*(e.clientY-r.top)/r.height-1)});
+hero.addEventListener('pointerleave',()=>update(0,0));
+new MutationObserver(()=>{if(model)model.draw(current,x,y)}).observe($('#desk'),{attributes:true,attributeFilter:['src']});
+reduce.onchange=()=>{if(model)model.canvas.hidden=reduce.matches;update(0,0)};
+const entries=[...document.querySelectorAll('.chapters article')],imgs=document.querySelectorAll('.frames img');
+let last=-1;
+function select(i){
+ if(i===last)return;last=i;entries.forEach((el,j)=>{el.classList.toggle('on',j===i);el.querySelector('button').setAttribute('aria-pressed',j===i);imgs[j].classList.toggle('shown',j===i);imgs[j].setAttribute('aria-hidden',j!==i)});
+ $('#moment').textContent=entries[i].querySelector('button').textContent
+}
+entries.forEach((el,i)=>el.querySelector('button').onclick=()=>select(i));
+let pending=false;
+function render(){pending=false;let edge=innerWidth<=780?$('.track').getBoundingClientRect().height+innerHeight*.31:innerHeight*.51;
+let i=0;entries.forEach((el,j)=>{if(el.getBoundingClientRect().top<=edge)i=j});select(i)}
+function scrollUpdate(){if(!pending){pending=true;requestAnimationFrame(render)}}
+addEventListener('scroll',scrollUpdate,{passive:true});addEventListener('resize',scrollUpdate);render()
+})();
+
+
+
+
 </script></body></html>
 
